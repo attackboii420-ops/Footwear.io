@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StepUp Footwear | Step Into Style</title>
+<style>
+/* EDIT ZONE 1: COLOURS AND FONTS */
+:root {
+  --main-color: #1E3A8A;
+  --background-color: #F1F5F9;
+  --accent-color: #C2410C;
+  --text-color: #1F2937;
+  --heading-font: "Trebuchet MS", sans-serif;
+  --body-font: Verdana, sans-serif;
+  --corner: 12px;
+
+  /* EDIT ZONE 2: ANIMATION */
+  --fade-time: 0.8s;
+  --fade-distance: 40px;
+  --hover-time: 0.3s;
+  --hover-lift: -8px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+body { font-family: var(--body-font); background: var(--background-color); color: var(--text-color); line-height: 1.7; }
+h1,h2,h3 { font-family: var(--heading-font); color: var(--main-color); }
+a { text-decoration: none; }
+section { padding: 75px 8%; scroll-margin-top: 80px; }
+.section-title { text-align: center; font-size: 2rem; margin-bottom: 35px; }
+
+/* HEADER SECTION */
+header { background: var(--main-color); color: white; padding: 15px 8%; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+.logo { color: white; font-family: var(--heading-font); font-size: 1.5rem; font-weight: bold; }
+.logo span { color: #FBBF24; }
+nav { display: flex; gap: 22px; align-items: center; }
+nav a { color: white; font-size: 0.85rem; transition: var(--hover-time); }
+nav a:hover { color: #FBBF24; }
+.menu-btn { display: none; background: transparent; border: 1px solid white; color: white; padding: 7px 12px; border-radius: var(--corner); cursor: pointer; }
+
+/* HERO SECTION */
+.hero { min-height: 520px; display: flex; align-items: center; justify-content: space-between; gap: 30px; background: var(--main-color); color: white; }
+.hero-content { max-width: 600px; }
+.hero h1 { color: white; font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.2; margin-bottom: 20px; }
+.hero p { margin-bottom: 28px; color: #E2E8F0; }
+.hero-art { flex: 1; text-align: center; font-size: clamp(7rem, 18vw, 13rem); background: #FFFFFF1A; border-radius: 30px; padding: 35px 15px; }
+.btn { display: inline-block; background: var(--accent-color); color: white; padding: 13px 25px; border-radius: var(--corner); font-weight: bold; border: none; cursor: pointer; transition: var(--hover-time); }
+.btn:hover { transform: translateY(var(--hover-lift)); }
+
+/* ABOUT SECTION */
+.about { text-align: center; }
+.about p { max-width: 750px; margin: auto; }
+
+/* PRODUCTS SECTION */
+.products { background: white; }
+.product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+.product-card { background: var(--background-color); border-radius: var(--corner); padding: 28px 18px; text-align: center; transition: transform var(--hover-time), box-shadow var(--hover-time); }
+.product-card:hover { transform: translateY(var(--hover-lift)); box-shadow: 0 12px 25px #1F293733; }
+.product-icon { font-size: 4.5rem; margin-bottom: 12px; }
+.product-card h3 { margin-bottom: 8px; }
+.price { color: var(--accent-color); font-size: 1.3rem; font-weight: bold; }
+
+/* WHY CHOOSE US SECTION */
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center; }
+.why-card { padding: 25px; background: white; border-radius: var(--corner); }
+.why-card span { font-size: 2.5rem; }
+
+/* OPENING HOURS SECTION */
+.hours { background: var(--main-color); color: white; text-align: center; }
+.hours h2 { color: white; }
+.hours p { margin: 10px; }
+.status { display: inline-block; margin-top: 15px; padding: 8px 20px; border-radius: var(--corner); background: white; color: var(--main-color); font-weight: bold; }
+
+/* FAQ SECTION */
+.faq { background: white; }
+.faq-item { max-width: 750px; margin: 12px auto; border-radius: var(--corner); background: var(--background-color); overflow: hidden; }
+.faq-question { width: 100%; border: none; background: transparent; color: var(--main-color); text-align: left; padding: 18px; font-size: 1rem; font-weight: bold; font-family: var(--body-font); cursor: pointer; display: flex; justify-content: space-between; gap: 12px; }
+.faq-answer { display: none; padding: 0 18px 18px; }
+.faq-item.active .faq-answer { display: block; }
+
+/* CONTACT SECTION */
+.contact { text-align: center; }
+.contact p { margin: 12px 0; }
+
+/* FOOTER SECTION */
+footer { background: var(--main-color); color: white; text-align: center; padding: 25px; }
+footer p { font-size: 0.85rem; }
+
+/* SCROLL ANIMATION */
+.reveal { opacity: 0; transform: translateY(var(--fade-distance)); transition: opacity var(--fade-time), transform var(--fade-time); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 850px) {
+  nav { gap: 12px; }
+  nav a { font-size: 0.75rem; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 650px) {
+  header { flex-wrap: wrap; }
+  .menu-btn { display: block; }
+  nav { display: none; width: 100%; flex-direction: column; align-items: flex-start; padding-top: 15px; }
+  nav.show { display: flex; }
+  nav a { font-size: 0.9rem; padding: 5px 0; }
+  .hero { flex-direction: column; text-align: center; padding-top: 65px; padding-bottom: 65px; }
+  .hero-art { width: 100%; }
+  .product-grid, .why-grid { grid-template-columns: 1fr; }
+  section { padding: 55px 6%; }
+  .section-title { font-size: 1.7rem; }
+}
+</style>
+</head>
+<body>
+<!-- HEADER SECTION -->
+<header>
+  <a href="#home" class="logo">👟 Step<span>Up</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰ Menu</button>
+  <nav id="navigation">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#products">Products</a><a href="#why">Why Us</a><a href="#hours">Hours</a><a href="#faq">FAQs</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero reveal" id="home">
+  <div class="hero-content">
+    <h1>Step Into Style, Walk With Confidence</h1>
+    <p>Discover stylish, comfortable and affordable footwear for every step of your journey.</p>
+    <a href="#products" class="btn">Explore Our Collection</a>
+  </div>
+  <div class="hero-art" aria-label="Footwear">👟👠</div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about reveal" id="about">
+  <h2 class="section-title">About StepUp Footwear</h2>
+  <p>Welcome to StepUp Footwear! We offer a variety of footwear styles for men, women and kids. Whether you need casual shoes, sports shoes, sandals or formal footwear, explore our collection and find a style that suits you.</p>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section class="products reveal" id="products">
+  <h2 class="section-title">Our Collection</h2>
+  <div class="product-grid">
+    <div class="product-card"><div class="product-icon">👟</div><h3>Men's Casual Shoes</h3><p>Comfortable everyday footwear.</p><div class="price">Rs. 999</div></div>
+    <div class="product-card"><div class="product-icon">👡</div><h3>Women's Sandals</h3><p>Stylish sandals for everyday wear.</p><div class="price">Rs. 699</div></div>
+    <div class="product-card"><div class="product-icon">🏃</div><h3>Sports Shoes</h3><p>Footwear for active lifestyles.</p><div class="price">Rs. 1499</div></div>
+    <div class="product-card"><div class="product-icon">🧒</div><h3>Kids' Footwear</h3><p>Footwear for little feet.</p><div class="price">Rs. 499</div></div>
+    <div class="product-card"><div class="product-icon">👞</div><h3>Formal Shoes</h3><p>A smart look for formal occasions.</p><div class="price">Rs. 1299</div></div>
+    <div class="product-card"><div class="product-icon">🩴</div><h3>Slippers</h3><p>Simple and comfortable footwear.</p><div class="price">Rs. 299</div></div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US SECTION -->
+<section class="reveal" id="why">
+  <h2 class="section-title">Why Choose Us?</h2>
+  <div class="why-grid">
+    <div class="why-card"><span>✨</span><h3>Stylish Collection</h3><p>Explore different footwear styles.</p></div>
+    <div class="why-card"><span>💰</span><h3>Affordable Prices</h3><p>Options for different budgets.</p></div>
+    <div class="why-card"><span>👨‍👩‍👧‍👦</span><h3>For Everyone</h3><p>Footwear options for all age groups.</p></div>
+  </div>
+</section>
+
+<!-- OPENING HOURS SECTION -->
+<section class="hours reveal" id="hours">
+  <h2 class="section-title">Opening Hours</h2>
+  <p>📅 Every Day</p><p>🕙 10:00 AM – 9:00 PM</p>
+  <div class="status" id="shopStatus">Checking status...</div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq reveal" id="faq">
+  <h2 class="section-title">Frequently Asked Questions</h2>
+  <div class="faq-item"><button class="faq-question" aria-expanded="false">What types of footwear are available?<span>＋</span></button><div class="faq-answer">We offer casual shoes, sandals, sports shoes, kids' footwear, formal shoes and slippers.</div></div>
+  <div class="faq-item"><button class="faq-question" aria-expanded="false">What are your opening hours?<span>＋</span></button><div class="faq-answer">We are open every day from 10 AM to 9 PM.</div></div>
+  <div class="faq-item"><button class="faq-question" aria-expanded="false">Where is your shop located?<span>＋</span></button><div class="faq-answer">Add details here.</div></div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact reveal" id="contact">
+  <h2 class="section-title">Visit Our Shop</h2>
+  <p>📍 <strong>Address:</strong> Add details here</p>
+  <p>📞 <strong>Phone:</strong> Add details here</p>
+  <p>📧 <strong>Email:</strong> Add details here</p>
+  <p>We look forward to welcoming you!</p>
+</section>
+
+<!-- FOOTER SECTION -->
+<footer>
+  <h3>👟 StepUp Footwear</h3>
+  <p>Step Into Style, Walk With Confidence.</p>
+  <p>© 2026 StepUp Footwear. All rights reserved.</p>
+</footer>
+
+<script>
+// EDIT ZONE 3: SETTINGS
+const FADE_START = 0.2;
+const OPEN_HOUR = 10;
+const CLOSE_HOUR = 21;
+
+// SHOP OPENING STATUS
+function updateShopStatus() {
+  const now = new Date();
+  const currentTime = now.getHours() + now.getMinutes() / 60;
+  const status = document.getElementById("shopStatus");
+  if (currentTime >= OPEN_HOUR && currentTime < CLOSE_HOUR) {
+    status.textContent = "🟢 Open now";
+  } else {
+    status.textContent = "🔴 Closed";
+  }
+}
+updateShopStatus();
+setInterval(updateShopStatus, 60000);
+
+// MOBILE NAVIGATION
+const menuBtn = document.getElementById("menuBtn");
+const navigation = document.getElementById("navigation");
+menuBtn.addEventListener("click", () => {
+  const isOpen = navigation.classList.toggle("show");
+  menuBtn.setAttribute("aria-expanded", isOpen);
+});
+navigation.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navigation.classList.remove("show");
+    menuBtn.setAttribute("aria-expanded", "false");
+  });
+});
+
+// FAQ OPEN AND CLOSE
+document.querySelectorAll(".faq-question").forEach(button => {
+  button.addEventListener("click", () => {
+    const item = button.parentElement;
+    const isActive = item.classList.toggle("active");
+    button.setAttribute("aria-expanded", isActive);
+    button.querySelector("span").textContent = isActive ? "−" : "＋";
+  });
+});
+
+// SCROLL FADE ANIMATION
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: FADE_START });
+document.querySelectorAll(".reveal").forEach(section => observer.observe(section));
+</script>
+</body>
+</html>
